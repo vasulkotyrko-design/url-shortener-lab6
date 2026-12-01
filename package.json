@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "lint:api": "npx @redocly/cli lint openapi.yaml"
+    "lint:api": "redocly lint openapi.yaml"
   },
   "engines": {
     "node": ">=20"
@@ -21,5 +21,8 @@
     "pg-promise": "^12.9.0",
     "swagger-ui-express": "^5.0.1",
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.86.0"
   }
 }
