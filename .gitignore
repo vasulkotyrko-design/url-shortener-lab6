@@ -1,0 +1,15 @@
+# залежності — встановлюються командою npm install / під час збирання образу
+node_modules/
+
+# секрети: справжні паролі лежать лише локально, у репозиторії є тільки .env.sample
+.env
+.env.*
+!.env.sample
+
+# логи та службові файли
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
