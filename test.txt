@@ -1,0 +1,732 @@
+Тестування сервісу скорочення посилань через Swagger UI (http://localhost:8080/docs)
+Кожна команда curl згенерована Swagger UI (Try it out -> Execute).
+Під командою — код стану і відповідь сервера, як їх показав Swagger UI.
+====================================================================================================
+
+### 1. GET /health — сервер і база працюють (200)
+# знімок: 01_health_200.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/health' \
+  -H 'accept: */*'
+
+# Код стану: 200
+Response body
+{
+  "status": "ok",
+  "database": "up"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 31 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:49 GMT 
+ etag: W/"1f-BzM09vVaal/q+1Om0BD2Xq/F0u0" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 2. POST /api/links — код генерує сервер (201)
+# знімок: 02_create_201_generated.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://expressjs.com/en/5x/api.html"
+}'
+
+# Код стану: 201
+Response body
+{
+  "code": "lwbAaTg",
+  "shortUrl": "http://localhost:8080/lwbAaTg",
+  "url": "https://expressjs.com/en/5x/api.html",
+  "clicks": 0,
+  "createdAt": "2026-12-01T16:21:50.716Z",
+  "updatedAt": "2026-12-01T16:21:50.716Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 195 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:50 GMT 
+ etag: W/"c3-bMWsly8BX7pGZF55R3SA8bFggh4" 
+ keep-alive: timeout=5 
+ location: /api/links/lwbAaTg
+
+----------------------------------------------------------------------------------------------------
+
+### 3. POST /api/links — власний alias pg-docs (201)
+# знімок: 03_create_201_alias.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://www.postgresql.org/docs/",
+  "alias": "pg-docs"
+}'
+
+# Код стану: 201
+Response body
+{
+  "code": "pg-docs",
+  "shortUrl": "http://localhost:8080/pg-docs",
+  "url": "https://www.postgresql.org/docs/",
+  "clicks": 0,
+  "createdAt": "2026-12-01T16:21:52.235Z",
+  "updatedAt": "2026-12-01T16:21:52.235Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 191 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:52 GMT 
+ etag: W/"bf-uppSkKCejwFE31Xd/BZk/6CJKYc" 
+ keep-alive: timeout=5 
+ location: /api/links/pg-docs
+
+----------------------------------------------------------------------------------------------------
+
+### 4. POST /api/links — та сама довга адреса вдруге -> нове посилання (201)
+# знімок: 04_create_201_same_url.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://expressjs.com/en/5x/api.html"
+}'
+
+# Код стану: 201
+Response body
+{
+  "code": "MQnqTqQ",
+  "shortUrl": "http://localhost:8080/MQnqTqQ",
+  "url": "https://expressjs.com/en/5x/api.html",
+  "clicks": 0,
+  "createdAt": "2026-12-01T16:21:53.801Z",
+  "updatedAt": "2026-12-01T16:21:53.801Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 195 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:53 GMT 
+ etag: W/"c3-Hlqj4BZQGE9S108gL7Xq1Z923KE" 
+ keep-alive: timeout=5 
+ location: /api/links/MQnqTqQ
+
+----------------------------------------------------------------------------------------------------
+
+### 5. POST /api/links — посилання cors-demo для перевірки переходу і видалення (201)
+# знімок: 05_create_201_temp.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://httpbin.org/get",
+  "alias": "cors-demo"
+}'
+
+# Код стану: 201
+Response body
+{
+  "code": "cors-demo",
+  "shortUrl": "http://localhost:8080/cors-demo",
+  "url": "https://httpbin.org/get",
+  "clicks": 0,
+  "createdAt": "2026-12-01T16:21:55.521Z",
+  "updatedAt": "2026-12-01T16:21:55.521Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 186 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:55 GMT 
+ etag: W/"ba-WRxef20FRFGASlpz44WipsOaSfM" 
+ keep-alive: timeout=5 
+ location: /api/links/cors-demo
+
+----------------------------------------------------------------------------------------------------
+
+### 6. POST /api/links — передано не адресу (400)
+# знімок: 06_create_400_not_url.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "це не адреса"
+}'
+
+# Код стану: 400
+Error: Bad Request
+
+Response body
+{
+  "error": "VALIDATION_ERROR",
+  "message": "Некоректні дані запиту",
+  "details": [
+    {
+      "field": "url",
+      "message": "Рядок не є абсолютною адресою (URL)"
+    }
+  ]
+}
+Response headers
+ connection: keep-alive 
+ content-length: 184 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:57 GMT 
+ etag: W/"b8-ObdV+dxk4DYKqDyLF5uZQetdpFw" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 7. POST /api/links — javascript:-адреса, зарезервований alias, поле clicks (400)
+# знімок: 07_create_400_alias_fields.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "javascript:alert(1)",
+  "alias": "docs",
+  "clicks": 1000
+}'
+
+# Код стану: 400
+Error: Bad Request
+
+Response body
+{
+  "error": "VALIDATION_ERROR",
+  "message": "Некоректні дані запиту",
+  "details": [
+    {
+      "field": "clicks",
+      "message": "Невідоме поле або поле лише для читання"
+    },
+    {
+      "field": "url",
+      "message": "Адреса має починатися з http:// або https://"
+    },
+    {
+      "field": "alias",
+      "message": "Alias 'docs' зарезервований сервісом"
+    }
+  ]
+}
+Response headers
+ connection: keep-alive 
+ content-length: 384 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:21:58 GMT 
+ etag: W/"180-mZP1FajHoPoy8P40QUXSNhhJL5U" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 8. POST /api/links — синтаксично зламаний JSON (400)
+# знімок: 08_create_400_invalid_json.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{ "url": "https://nodejs.org" '
+
+# Код стану: 400
+Error: Bad Request
+
+Response body
+{
+  "error": "INVALID_JSON",
+  "message": "Тіло запиту не є коректним JSON"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 90 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:00 GMT 
+ etag: W/"5a-u7rZqmDM05m1NXfjQ3bDCr+zlH8" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 9. POST /api/links — alias pg-docs уже зайнятий (409)
+# знімок: 09_create_409_alias_taken.png
+
+Curl
+curl -X 'POST' \
+  'http://localhost:8080/api/links' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://nodejs.org/",
+  "alias": "pg-docs"
+}'
+
+# Код стану: 409
+Error: Conflict
+
+Response body
+{
+  "error": "ALIAS_TAKEN",
+  "message": "Alias 'pg-docs' уже зайнятий"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 75 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:02 GMT 
+ etag: W/"4b-VX/7ZNape05J5lfU2RLAXJJwrjA" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 10. GET /api/links — перелік посилань (200)
+# знімок: 10_list_200.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/api/links?limit=10&offset=0' \
+  -H 'accept: */*'
+
+# Код стану: 200
+Response body
+{
+  "items": [
+    {
+      "code": "cors-demo",
+      "shortUrl": "http://localhost:8080/cors-demo",
+      "url": "https://httpbin.org/get",
+      "clicks": 0,
+      "createdAt": "2026-12-01T16:21:55.521Z",
+      "updatedAt": "2026-12-01T16:21:55.521Z"
+    },
+    {
+      "code": "MQnqTqQ",
+      "shortUrl": "http://localhost:8080/MQnqTqQ",
+      "url": "https://expressjs.com/en/5x/api.html",
+      "clicks": 0,
+      "createdAt": "2026-12-01T16:21:53.801Z",
+      "updatedAt": "2026-12-01T16:21:53.801Z"
+    },
+    {
+      "code": "pg-docs",
+      "shortUrl": "http://localhost:8080/pg-docs",
+      "url": "https://www.postgresql.org/docs/",
+      "clicks": 0,
+      "createdAt": "2026-12-01T16:21:52.235Z",
+      "updatedAt": "2026-12-01T16:21:52.235Z"
+    },
+    {
+      "code": "lwbAaTg",
+      "shortUrl": "http://localhost:8080/lwbAaTg",
+      "url": "https://expressjs.com/en/5x/api.html",
+      "clicks": 0,
+      "createdAt": "2026-12-01T16:21:50.716Z",
+      "updatedAt": "2026-12-01T16:21:50.716Z"
+    }
+  ],
+  "total": 4,
+  "limit": 10,
+  "offset": 0
+}
+Response headers
+ connection: keep-alive 
+ content-length: 814 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:03 GMT 
+ etag: W/"32e-OxzOt6tnJZNEjENRleu31Vev2yg" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 11. GET /api/links?limit=500 — Swagger UI не надіслав запит (клієнтська перевірка maximum: 100), див. curl нижче
+# знімок: 11_list_400.png
+
+# Код стану: запит не надіслано — Swagger UI: "For 'limit': Value must be less than or equal to 100."
+
+----------------------------------------------------------------------------------------------------
+
+### 12. GET /api/links/pg-docs — інформація про посилання (200)
+# знімок: 12_get_200.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/api/links/pg-docs' \
+  -H 'accept: */*'
+
+# Код стану: 200
+Response body
+{
+  "code": "pg-docs",
+  "shortUrl": "http://localhost:8080/pg-docs",
+  "url": "https://www.postgresql.org/docs/",
+  "clicks": 0,
+  "createdAt": "2026-12-01T16:21:52.235Z",
+  "updatedAt": "2026-12-01T16:21:52.235Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 191 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:44 GMT 
+ etag: W/"bf-uppSkKCejwFE31Xd/BZk/6CJKYc" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 13. GET /api/links/nope404 — посилання не існує (404)
+# знімок: 13_get_404.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/api/links/nope404' \
+  -H 'accept: */*'
+
+# Код стану: 404
+Error: Not Found
+
+Response body
+{
+  "error": "NOT_FOUND",
+  "message": "Посилання 'nope404' не знайдено"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 84 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:45 GMT 
+ etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 14. GET /cors-demo — 302 на https://httpbin.org/get; fetch у Swagger UI сам пройшов за перенаправленням і показав відповідь цілі
+# знімок: 14_redirect_302_cors.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/cors-demo' \
+  -H 'accept: */*'
+
+# Код стану: 200
+Response body
+{
+  "args": {},
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "uk,en;q=0.9,en-GB;q=0.8,en-US;q=0.7",
+    "Host": "httpbin.org",
+    "Origin": "http://localhost:8080",
+    "Priority": "u=1, i",
+    "Referer": "http://localhost:8080/",
+    "Sec-Ch-Ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Microsoft Edge\";v=\"158\"",
+    "Sec-Ch-Ua-Mobile": "?0",
+    "Sec-Ch-Ua-Platform": "\"Windows\"",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "cross-site",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+  },
+  "method": "GET",
+  "origin": "92.253.236.110",
+  "url": "https://httpbin.org/get"
+}
+Response headers
+ content-length: 809 
+ content-type: application/json
+
+----------------------------------------------------------------------------------------------------
+
+### 15. GET /pg-docs — 302 на postgresql.org; fetch пройшов за перенаправленням, але ціль не дозволяє CORS -> "Failed to fetch"
+# знімок: 15_redirect_302_external.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/pg-docs' \
+  -H 'accept: */*'
+
+# Код стану: немає (помилка fetch у браузері)
+Failed to fetch.
+Possible Reasons:
+
+CORS
+Network Failure
+URL scheme must be "http" or "https" for CORS request.
+
+----------------------------------------------------------------------------------------------------
+
+### 16. GET /nope404 — короткого коду не існує (404)
+# знімок: 16_redirect_404.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/nope404' \
+  -H 'accept: */*'
+
+# Код стану: 404
+Error: Not Found
+
+Response body
+{
+  "error": "NOT_FOUND",
+  "message": "Посилання 'nope404' не знайдено"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 84 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:51 GMT 
+ etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 17. GET /api/links/pg-docs — після переходу clicks збільшився (200)
+# знімок: 17_get_200_after_clicks.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/api/links/pg-docs' \
+  -H 'accept: */*'
+
+# Код стану: 200
+Response body
+{
+  "code": "pg-docs",
+  "shortUrl": "http://localhost:8080/pg-docs",
+  "url": "https://www.postgresql.org/docs/",
+  "clicks": 1,
+  "createdAt": "2026-12-01T16:21:52.235Z",
+  "updatedAt": "2026-12-01T16:21:52.235Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 191 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:53 GMT 
+ etag: W/"bf-XwA9HALvaxeKG7Iqao8AVhclbRM" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 18. PATCH /api/links/pg-docs — нова оригінальна адреса (200)
+# знімок: 18_patch_200.png
+
+Curl
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/pg-docs' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://www.postgresql.org/docs/17/index.html"
+}'
+
+# Код стану: 200
+Response body
+{
+  "code": "pg-docs",
+  "shortUrl": "http://localhost:8080/pg-docs",
+  "url": "https://www.postgresql.org/docs/17/index.html",
+  "clicks": 1,
+  "createdAt": "2026-12-01T16:21:52.235Z",
+  "updatedAt": "2026-12-01T16:22:54.773Z"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 204 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:54 GMT 
+ etag: W/"cc-Hq8y/j3hiFWP62/8ab3tdQpCTO0" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 19. PATCH /api/links/pg-docs — ftp-адреса і спроба змінити code (400)
+# знімок: 19_patch_400.png
+
+Curl
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/pg-docs' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "ftp://files.example.org/file.zip",
+  "code": "new-code"
+}'
+
+# Код стану: 400
+Error: Bad Request
+
+Response body
+{
+  "error": "VALIDATION_ERROR",
+  "message": "Некоректні дані запиту",
+  "details": [
+    {
+      "field": "code",
+      "message": "Невідоме поле або поле лише для читання"
+    },
+    {
+      "field": "url",
+      "message": "Адреса має починатися з http:// або https://"
+    }
+  ]
+}
+Response headers
+ connection: keep-alive 
+ content-length: 293 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:56 GMT 
+ etag: W/"125-5S9iPOsnQrjkoGIWfWWs8TkmG2Y" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 20. PATCH /api/links/nope404 — посилання не існує (404)
+# знімок: 20_patch_404.png
+
+Curl
+curl -X 'PATCH' \
+  'http://localhost:8080/api/links/nope404' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "url": "https://nodejs.org/"
+}'
+
+# Код стану: 404
+Error: Not Found
+
+Response body
+{
+  "error": "NOT_FOUND",
+  "message": "Посилання 'nope404' не знайдено"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 84 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:22:58 GMT 
+ etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 21. DELETE /api/links/cors-demo — видалено (204)
+# знімок: 21_delete_204.png
+
+Curl
+curl -X 'DELETE' \
+  'http://localhost:8080/api/links/cors-demo' \
+  -H 'accept: */*'
+
+# Код стану: 204
+Response headers
+ connection: keep-alive 
+ date: Tue,01 Dec 2026 16:23:00 GMT 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 22. DELETE /api/links/cors-demo — повторне видалення (404)
+# знімок: 22_delete_404.png
+
+Curl
+curl -X 'DELETE' \
+  'http://localhost:8080/api/links/cors-demo' \
+  -H 'accept: */*'
+
+# Код стану: 404
+Error: Not Found
+
+Response body
+{
+  "error": "NOT_FOUND",
+  "message": "Посилання 'cors-demo' не знайдено"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 86 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:23:01 GMT 
+ etag: W/"56-hGV5q2HKAEKXyqxYnIyHvJrbjdQ" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### 23. GET /health — контейнер бази зупинено (docker compose stop db) (503)
+# знімок: 23_health_503.png
+
+Curl
+curl -X 'GET' \
+  'http://localhost:8080/health' \
+  -H 'accept: */*'
+
+# Код стану: 503
+Error: Service Unavailable
+
+Response body
+{
+  "status": "error",
+  "database": "down"
+}
+Response headers
+ connection: keep-alive 
+ content-length: 36 
+ content-type: application/json; charset=utf-8 
+ date: Tue,01 Dec 2026 16:23:10 GMT 
+ etag: W/"24-hRVceSFbGeS8vEBg7vClx74X8ug" 
+ keep-alive: timeout=5
+
+----------------------------------------------------------------------------------------------------
+
+### Додатково: команди curl -i (повні заголовки відповіді)
+# Код 302 видно лише без автоматичного переходу за перенаправленням (curl за замовчуванням не переходить).
+# Код 400 для limit=500 — сервер перевіряє параметри сам, навіть якщо клієнт (Swagger UI) не перевірив.
+
+$ curl -i -X GET "http://localhost:8080/pg-docs" -H "accept: */*"
+HTTP/1.1 302 Found
+Cache-Control: no-store
+Location: https://www.postgresql.org/docs/17/index.html
+Vary: Accept
+Content-Type: text/plain; charset=utf-8
+Content-Length: 67
+Date: Tue, 01 Dec 2026 16:25:39 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Found. Redirecting to https://www.postgresql.org/docs/17/index.html
+
+$ curl -i -X GET "http://localhost:8080/api/links?limit=500&offset=0" -H "accept: application/json"
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+Content-Length: 168
+ETag: W/"a8-jTUT4Bk0DmI79ysDP2M8q9m77DE"
+Date: Tue, 01 Dec 2026 16:25:39 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"VALIDATION_ERROR","message":"Некоректні дані запиту","details":[{"field":"limit","message":"limit має бути в межах 1..100"}]}
