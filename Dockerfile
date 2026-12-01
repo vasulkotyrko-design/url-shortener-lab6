@@ -9,8 +9,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-# Потім — код застосунку
+# Потім — код і специфікацію (Swagger UI читає openapi.yaml під час запуску)
 COPY src ./src
+COPY openapi.yaml ./
 
 # Запускаємо від непривілейованого користувача node, а не від root
 ENV NODE_ENV=production
