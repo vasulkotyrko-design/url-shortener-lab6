@@ -21,7 +21,7 @@ Response headers
  connection: keep-alive 
  content-length: 31 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:49 GMT 
+ date: Tue,01 Dec 2026 16:33:10 GMT 
  etag: W/"1f-BzM09vVaal/q+1Om0BD2Xq/F0u0" 
  keep-alive: timeout=5
 
@@ -42,21 +42,21 @@ curl -X 'POST' \
 # Код стану: 201
 Response body
 {
-  "code": "lwbAaTg",
-  "shortUrl": "http://localhost:8080/lwbAaTg",
+  "code": "ODfvGIg",
+  "shortUrl": "http://localhost:8080/ODfvGIg",
   "url": "https://expressjs.com/en/5x/api.html",
   "clicks": 0,
-  "createdAt": "2026-12-01T16:21:50.716Z",
-  "updatedAt": "2026-12-01T16:21:50.716Z"
+  "createdAt": "2026-12-01T16:33:11.324Z",
+  "updatedAt": "2026-12-01T16:33:11.324Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 195 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:50 GMT 
- etag: W/"c3-bMWsly8BX7pGZF55R3SA8bFggh4" 
+ date: Tue,01 Dec 2026 16:33:11 GMT 
+ etag: W/"c3-SlGY6lfmeDFnStf2Q5YX+ruLopE" 
  keep-alive: timeout=5 
- location: /api/links/lwbAaTg
+ location: /api/links/ODfvGIg
 
 ----------------------------------------------------------------------------------------------------
 
@@ -80,15 +80,15 @@ Response body
   "shortUrl": "http://localhost:8080/pg-docs",
   "url": "https://www.postgresql.org/docs/",
   "clicks": 0,
-  "createdAt": "2026-12-01T16:21:52.235Z",
-  "updatedAt": "2026-12-01T16:21:52.235Z"
+  "createdAt": "2026-12-01T16:33:12.140Z",
+  "updatedAt": "2026-12-01T16:33:12.140Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 191 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:52 GMT 
- etag: W/"bf-uppSkKCejwFE31Xd/BZk/6CJKYc" 
+ date: Tue,01 Dec 2026 16:33:12 GMT 
+ etag: W/"bf-ZNN8xQOHLQmRBWCaAikLeeuXwRU" 
  keep-alive: timeout=5 
  location: /api/links/pg-docs
 
@@ -109,21 +109,21 @@ curl -X 'POST' \
 # Код стану: 201
 Response body
 {
-  "code": "MQnqTqQ",
-  "shortUrl": "http://localhost:8080/MQnqTqQ",
+  "code": "proTvLI",
+  "shortUrl": "http://localhost:8080/proTvLI",
   "url": "https://expressjs.com/en/5x/api.html",
   "clicks": 0,
-  "createdAt": "2026-12-01T16:21:53.801Z",
-  "updatedAt": "2026-12-01T16:21:53.801Z"
+  "createdAt": "2026-12-01T16:33:12.949Z",
+  "updatedAt": "2026-12-01T16:33:12.949Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 195 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:53 GMT 
- etag: W/"c3-Hlqj4BZQGE9S108gL7Xq1Z923KE" 
+ date: Tue,01 Dec 2026 16:33:12 GMT 
+ etag: W/"c3-1+CEwpNWO8T1tINJoE4kl5cdAZc" 
  keep-alive: timeout=5 
- location: /api/links/MQnqTqQ
+ location: /api/links/proTvLI
 
 ----------------------------------------------------------------------------------------------------
 
@@ -147,15 +147,15 @@ Response body
   "shortUrl": "http://localhost:8080/cors-demo",
   "url": "https://httpbin.org/get",
   "clicks": 0,
-  "createdAt": "2026-12-01T16:21:55.521Z",
-  "updatedAt": "2026-12-01T16:21:55.521Z"
+  "createdAt": "2026-12-01T16:33:13.746Z",
+  "updatedAt": "2026-12-01T16:33:13.746Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 186 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:55 GMT 
- etag: W/"ba-WRxef20FRFGASlpz44WipsOaSfM" 
+ date: Tue,01 Dec 2026 16:33:13 GMT 
+ etag: W/"ba-2OzhQcLsER6rvQpd9bLNdrikqqw" 
  keep-alive: timeout=5 
  location: /api/links/cors-demo
 
@@ -191,7 +191,7 @@ Response headers
  connection: keep-alive 
  content-length: 184 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:57 GMT 
+ date: Tue,01 Dec 2026 16:33:14 GMT 
  etag: W/"b8-ObdV+dxk4DYKqDyLF5uZQetdpFw" 
  keep-alive: timeout=5
 
@@ -237,7 +237,7 @@ Response headers
  connection: keep-alive 
  content-length: 384 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:21:58 GMT 
+ date: Tue,01 Dec 2026 16:33:15 GMT 
  etag: W/"180-mZP1FajHoPoy8P40QUXSNhhJL5U" 
  keep-alive: timeout=5
 
@@ -265,7 +265,7 @@ Response headers
  connection: keep-alive 
  content-length: 90 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:00 GMT 
+ date: Tue,01 Dec 2026 16:33:16 GMT 
  etag: W/"5a-u7rZqmDM05m1NXfjQ3bDCr+zlH8" 
  keep-alive: timeout=5
 
@@ -296,7 +296,7 @@ Response headers
  connection: keep-alive 
  content-length: 75 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:02 GMT 
+ date: Tue,01 Dec 2026 16:33:17 GMT 
  etag: W/"4b-VX/7ZNape05J5lfU2RLAXJJwrjA" 
  keep-alive: timeout=5
 
@@ -319,32 +319,32 @@ Response body
       "shortUrl": "http://localhost:8080/cors-demo",
       "url": "https://httpbin.org/get",
       "clicks": 0,
-      "createdAt": "2026-12-01T16:21:55.521Z",
-      "updatedAt": "2026-12-01T16:21:55.521Z"
+      "createdAt": "2026-12-01T16:33:13.746Z",
+      "updatedAt": "2026-12-01T16:33:13.746Z"
     },
     {
-      "code": "MQnqTqQ",
-      "shortUrl": "http://localhost:8080/MQnqTqQ",
+      "code": "proTvLI",
+      "shortUrl": "http://localhost:8080/proTvLI",
       "url": "https://expressjs.com/en/5x/api.html",
       "clicks": 0,
-      "createdAt": "2026-12-01T16:21:53.801Z",
-      "updatedAt": "2026-12-01T16:21:53.801Z"
+      "createdAt": "2026-12-01T16:33:12.949Z",
+      "updatedAt": "2026-12-01T16:33:12.949Z"
     },
     {
       "code": "pg-docs",
       "shortUrl": "http://localhost:8080/pg-docs",
       "url": "https://www.postgresql.org/docs/",
       "clicks": 0,
-      "createdAt": "2026-12-01T16:21:52.235Z",
-      "updatedAt": "2026-12-01T16:21:52.235Z"
+      "createdAt": "2026-12-01T16:33:12.140Z",
+      "updatedAt": "2026-12-01T16:33:12.140Z"
     },
     {
-      "code": "lwbAaTg",
-      "shortUrl": "http://localhost:8080/lwbAaTg",
+      "code": "ODfvGIg",
+      "shortUrl": "http://localhost:8080/ODfvGIg",
       "url": "https://expressjs.com/en/5x/api.html",
       "clicks": 0,
-      "createdAt": "2026-12-01T16:21:50.716Z",
-      "updatedAt": "2026-12-01T16:21:50.716Z"
+      "createdAt": "2026-12-01T16:33:11.324Z",
+      "updatedAt": "2026-12-01T16:33:11.324Z"
     }
   ],
   "total": 4,
@@ -355,8 +355,8 @@ Response headers
  connection: keep-alive 
  content-length: 814 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:03 GMT 
- etag: W/"32e-OxzOt6tnJZNEjENRleu31Vev2yg" 
+ date: Tue,01 Dec 2026 16:33:17 GMT 
+ etag: W/"32e-Adfe1YtWM0Q8fFqxTW3cbTfAIs0" 
  keep-alive: timeout=5
 
 ----------------------------------------------------------------------------------------------------
@@ -383,15 +383,15 @@ Response body
   "shortUrl": "http://localhost:8080/pg-docs",
   "url": "https://www.postgresql.org/docs/",
   "clicks": 0,
-  "createdAt": "2026-12-01T16:21:52.235Z",
-  "updatedAt": "2026-12-01T16:21:52.235Z"
+  "createdAt": "2026-12-01T16:33:12.140Z",
+  "updatedAt": "2026-12-01T16:33:12.140Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 191 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:44 GMT 
- etag: W/"bf-uppSkKCejwFE31Xd/BZk/6CJKYc" 
+ date: Tue,01 Dec 2026 16:33:56 GMT 
+ etag: W/"bf-ZNN8xQOHLQmRBWCaAikLeeuXwRU" 
  keep-alive: timeout=5
 
 ----------------------------------------------------------------------------------------------------
@@ -416,7 +416,7 @@ Response headers
  connection: keep-alive 
  content-length: 84 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:45 GMT 
+ date: Tue,01 Dec 2026 16:33:57 GMT 
  etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
  keep-alive: timeout=5
 
@@ -498,7 +498,7 @@ Response headers
  connection: keep-alive 
  content-length: 84 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:51 GMT 
+ date: Tue,01 Dec 2026 16:34:01 GMT 
  etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
  keep-alive: timeout=5
 
@@ -519,15 +519,15 @@ Response body
   "shortUrl": "http://localhost:8080/pg-docs",
   "url": "https://www.postgresql.org/docs/",
   "clicks": 1,
-  "createdAt": "2026-12-01T16:21:52.235Z",
-  "updatedAt": "2026-12-01T16:21:52.235Z"
+  "createdAt": "2026-12-01T16:33:12.140Z",
+  "updatedAt": "2026-12-01T16:33:12.140Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 191 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:53 GMT 
- etag: W/"bf-XwA9HALvaxeKG7Iqao8AVhclbRM" 
+ date: Tue,01 Dec 2026 16:34:01 GMT 
+ etag: W/"bf-Pz1yzN+6zKvYV3JfrE66iS+B5Y8" 
  keep-alive: timeout=5
 
 ----------------------------------------------------------------------------------------------------
@@ -551,15 +551,15 @@ Response body
   "shortUrl": "http://localhost:8080/pg-docs",
   "url": "https://www.postgresql.org/docs/17/index.html",
   "clicks": 1,
-  "createdAt": "2026-12-01T16:21:52.235Z",
-  "updatedAt": "2026-12-01T16:22:54.773Z"
+  "createdAt": "2026-12-01T16:33:12.140Z",
+  "updatedAt": "2026-12-01T16:34:02.746Z"
 }
 Response headers
  connection: keep-alive 
  content-length: 204 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:54 GMT 
- etag: W/"cc-Hq8y/j3hiFWP62/8ab3tdQpCTO0" 
+ date: Tue,01 Dec 2026 16:34:02 GMT 
+ etag: W/"cc-9/IEpgx0iJ+EoDDvdtzTYULP0Ks" 
  keep-alive: timeout=5
 
 ----------------------------------------------------------------------------------------------------
@@ -599,7 +599,7 @@ Response headers
  connection: keep-alive 
  content-length: 293 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:56 GMT 
+ date: Tue,01 Dec 2026 16:34:03 GMT 
  etag: W/"125-5S9iPOsnQrjkoGIWfWWs8TkmG2Y" 
  keep-alive: timeout=5
 
@@ -629,7 +629,7 @@ Response headers
  connection: keep-alive 
  content-length: 84 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:22:58 GMT 
+ date: Tue,01 Dec 2026 16:34:04 GMT 
  etag: W/"54-38xr+dcmcC0eSuVKI7qLbhk3NiU" 
  keep-alive: timeout=5
 
@@ -646,7 +646,7 @@ curl -X 'DELETE' \
 # Код стану: 204
 Response headers
  connection: keep-alive 
- date: Tue,01 Dec 2026 16:23:00 GMT 
+ date: Tue,01 Dec 2026 16:34:05 GMT 
  keep-alive: timeout=5
 
 ----------------------------------------------------------------------------------------------------
@@ -671,7 +671,7 @@ Response headers
  connection: keep-alive 
  content-length: 86 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:23:01 GMT 
+ date: Tue,01 Dec 2026 16:34:05 GMT 
  etag: W/"56-hGV5q2HKAEKXyqxYnIyHvJrbjdQ" 
  keep-alive: timeout=5
 
@@ -697,7 +697,7 @@ Response headers
  connection: keep-alive 
  content-length: 36 
  content-type: application/json; charset=utf-8 
- date: Tue,01 Dec 2026 16:23:10 GMT 
+ date: Tue,01 Dec 2026 16:34:12 GMT 
  etag: W/"24-hRVceSFbGeS8vEBg7vClx74X8ug" 
  keep-alive: timeout=5
 
@@ -714,7 +714,7 @@ Location: https://www.postgresql.org/docs/17/index.html
 Vary: Accept
 Content-Type: text/plain; charset=utf-8
 Content-Length: 67
-Date: Tue, 01 Dec 2026 16:25:39 GMT
+Date: Tue, 01 Dec 2026 16:34:17 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 
@@ -725,7 +725,7 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/json; charset=utf-8
 Content-Length: 168
 ETag: W/"a8-jTUT4Bk0DmI79ysDP2M8q9m77DE"
-Date: Tue, 01 Dec 2026 16:25:39 GMT
+Date: Tue, 01 Dec 2026 16:34:17 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 
